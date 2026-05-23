@@ -1,0 +1,13 @@
+django
+djangorestframework
+gunicorn
+psycopg2-binary
+dj-database-url
+django-cors-headers
+Pillow
+jango-jalali
+jdatetime
+gunicorn
+whitenoise
+dj-database-url
+psycopg2-binary

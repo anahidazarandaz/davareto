@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>پیام درخواست داوری | سامانه حقوقی</title>
+  <!-- فونت و آیکون -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #F0F0F2;  /* Light Gray */
+      font-family: 'Inter', sans-serif;
+      color: #1B2A4A;      /* Royal Blue */
+      padding: 2rem 1.5rem;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .message-container {
+      max-width: 800px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* کارت اصلی پیام */
+    .message-card {
+      background: #FFFFFF;
+      border-radius: 2rem;
+      box-shadow: 0 25px 45px -12px rgba(27, 42, 74, 0.25);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      overflow: hidden;
+      transition: all 0.2s;
+    }
+
+    /* سربرگ طلایی و آبی */
+    .card-header {
+      background: linear-gradient(115deg, #1B2A4A 0%, #1f3153 100%);
+      padding: 1.8rem 2rem;
+      color: white;
+      border-bottom: 3px solid #D4AF37;
+    }
+
+    .card-header h1 {
+      font-size: 1.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-weight: 700;
+    }
+
+    .card-header h1 i {
+      color: #D4AF37;
+      font-size: 1.8rem;
+    }
+
+    .card-header p {
+      margin-top: 0.5rem;
+      opacity: 0.85;
+      font-size: 0.9rem;
+    }
+
+    /* بدنه اصلی */
+    .card-body {
+      padding: 2rem;
+    }
+
+    /* جدول اطلاعات فرستنده */
+    .info-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 1.5rem;
+      background: #FEFEFE;
+      border-radius: 1rem;
+      overflow: hidden;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    }
+
+    .info-table tr {
+      border-bottom: 1px solid #E9ECF0;
+    }
+
+    .info-table tr:last-child {
+      border-bottom: none;
+    }
+
+    .info-table th {
+      background: #F8F9FC;
+      text-align: right;
+      padding: 1rem 1.2rem;
+      width: 35%;
+      font-weight: 700;
+      color: #1B2A4A;
+      border-left: 1px solid #E9ECF0;
+    }
+
+    .info-table td {
+      padding: 1rem 1.2rem;
+      color: #2c3e5c;
+      font-weight: 500;
+    }
+
+    /* جعبه پیام کاربر */
+    .message-box {
+      background: #F9F9FC;
+      border-right: 4px solid #D4AF37;
+      padding: 1.2rem 1.5rem;
+      border-radius: 1rem;
+      margin: 1.8rem 0;
+    }
+
+    .message-box h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #1B2A4A;
+    }
+
+    .message-box p {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: #1F2A44;
+    }
+
+    /* هشدارهای امنیتی (سه مورد) */
+    .security-alerts {
+      background: #FFF8EB;
+      border-radius: 1rem;
+      padding: 1.2rem 1.5rem;
+      margin: 1.5rem 0;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+    }
+
+    .security-alerts h4 {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #B8860B;
+      margin-bottom: 0.8rem;
+    }
+
+    .security-list {
+      list-style: none;
+      padding-right: 0;
+    }
+
+    .security-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.7rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #4a3b1c;
+    }
+
+    .security-list li i {
+      color: #D4AF37;
+      width: 1.2rem;
+      font-size: 0.85rem;
+    }
+
+    /* هشدار ویژه دیتابیس */
+    .db-warning {
+      background: #1B2A4A;
+      color: white;
+      padding: 0.9rem 1.2rem;
+      border-radius: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      margin: 1rem 0;
+      font-size: 0.85rem;
+    }
+
+    .db-code {
+      background: #D4AF37;
+      color: #1B2A4A;
+      padding: 0.3rem 0.9rem;
+      border-radius: 40px;
+      font-weight: 800;
+      font-family: monospace;
+      letter-spacing: 1px;
+    }
+
+    /* لینک‌های aparat و namasha */
+    .links-section {
+      background: #ffffff;
+      border: 1px solid #E2E6EC;
+      border-radius: 1rem;
+      padding: 1rem 1.2rem;
+      margin: 1.5rem 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .link-item {
+      font-size: 0.8rem;
+      background: #F0F0F2;
+      padding: 0.3rem 0.8rem;
+      border-radius: 40px;
+      direction: ltr;
+      text-align: left;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .link-item i {
+      color: #D4AF37;
+      margin-left: 0.3rem;
+    }
+
+    .timestamp {
+      text-align: left;
+      font-size: 0.7rem;
+      color: #8f9bb3;
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid #EDF0F5;
+    }
+
+    /* فوتر */
+    .footer-note {
+      text-align: center;
+      font-size: 0.7rem;
+      color: #8f9bb3;
+      margin-top: 1.2rem;
+    }
+
+    @media (max-width: 550px) {
+      .card-body {
+        padding: 1.2rem;
+      }
+      .info-table th, .info-table td {
+        padding: 0.8rem;
+      }
+      .db-warning {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="message-container">
+  <div class="message-card">
+    <div class="card-header">
+      <h1>
+        <i class="fas fa-gavel"></i> 
+        پیام جدید از فرم تماس
+      </h1>
+      <p>مدیریت محترم، یک درخواست جدید از طریق وب‌سایت ارسال شده است. جزئیات به شرح زیر می‌باشد:</p>
+    </div>
+    <div class="card-body">
+      
+      <!-- جدول اطلاعات فرستنده با مقادیر درخواستی شما -->
+      <table class="info-table">
+        <tr>
+          <th>نام</th>
+          <td>{{name}}</td>
+        </tr>
+        <tr>
+          <th>نام شرکت</th>
+          <td>{{company}}</td>
+        </tr>
+        <tr>
+          <th>ایمیل</th>
+          <td>{{email}}</td>
+        </tr>
+        <tr>
+          <th>شماره تماس</th>
+          <td>{{unumber}}</td>
+        </tr>
+        <tr>
+          <th>موضوع</th>
+          <td>{{subject}}</td>
+        </tr>
+      </table>
+
+      <!-- متن پیام کاربر (دقیقاً همان چیزی که گفتید) -->
+      <div class="message-box">
+        <h3><i class="fas fa-comment-dots"></i> متن پیام:</h3>
+        <p>{{message}}</p>
+      </div>
+
+      <!-- سه هشدار امنیتی که در خواست کرده بودید -->
+      <!-- <div class="security-alerts">
+        <h4><i class="fas fa-shield-alt"></i> هشدارهای امنیتی</h4>
+        <ul class="security-list">
+          <li><i class="fas fa-key"></i> این کد کلید ورود شماست؛ آن را نزد خود نگه دارید.</li>
+          <li><i class="fas fa-lock"></i> برای امنیت حساب‌تان، این کد را با هیچ‌کس به اشتراک نگذارید.</li>
+          <li><i class="fas fa-user-secret"></i> محافظت از این کد، محافظت از حریم خصوصی شماست.</li>
+        </ul>
+      </div> -->
+
+      <!-- رمز دیتابیس و تذکر ویژه -->
+      <!-- <div class="db-warning">
+        <span><i class="fas fa-database"></i> رمز دیتابیس:</span>
+        <span class="db-code">Davarto</span>
+        <span style="font-size:0.75rem;"><i class="fas fa-exclamation-circle"></i> از در اختیار گذاشتن این کد به دیگران خودداری کنید.</span>
+      </div> -->
+
+      <!-- لینک‌های aparat که اشاره کردید -->
+      <!-- <div class="links-section">
+        <div class="link-item"><i class="fab fa-aparat"></i> aparat.com/shorts/2044348880489959424</div>
+        <div class="link-item"><i class="fab fa-aparat"></i> aparat.com/shorts/2044661452487139328</div>
+        <div class="link-item"><i class="fab fa-aparat"></i> aparat.com/shorts/2045381572627382272</div>
+        <div class="link-item"><i class="fas fa-video"></i> namasha.com/v/QFT4mwi8</div>
+      </div> -->
+      
+      <!-- تاریخ و ساعت ثبت (به صورت خودکار و پویا) -->
+      <div class="timestamp">
+        <i class="far fa-calendar-alt"></i> این پیام در تاریخ <span id="currentDate"></span> ثبت شده است.
+      </div>
+    </div>
+  </div>
+  <div class="footer-note">
+    <i class="fas fa-print"></i> سامانه پیام‌های حقوقی | YOUR LEGAL CONSULT
+  </div>
+</div>
+
+<script>
+  // نمایش تاریخ و ساعت جاری به صورت شمسی و میلادی ساده (فارسی)
+  const now = new Date();
+  const options = { year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false };
+  const formattedDate = now.toLocaleDateString('fa-IR', options);
+  document.getElementById('currentDate').innerText = formattedDate + ' (به وقت تهران)';
+</script>
+</body>
+</html>
